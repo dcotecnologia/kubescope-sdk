@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-11-30
+
+### Changed
+
+- The tests run in parallel with at most 3 workers (`pytest-xdist`, `-n 3`) and show their progress with `pytest-sugar`, both added to the `dev` dependencies by @danilogco
+
 ## [1.13.0] - 2026-11-25
 
 ### Added
@@ -106,7 +112,8 @@ All notable changes to this project will be documented in this file. The format 
 - The events the app tells the extensions about, and the commands of the window an extension can call
 - The models of the cluster and helpers: `redact`, `paths`, `timezone`, `ansi`, `programs` and `flatpak`
 
-[Unreleased]: https://github.com/dcotecnologia/kubescope-sdk/compare/v1.13.0...HEAD
+[Unreleased]: https://github.com/dcotecnologia/kubescope-sdk/compare/v1.14.0...HEAD
+[1.14.0]: https://github.com/dcotecnologia/kubescope-sdk/compare/v1.13.0...v1.14.0
 [1.13.0]: https://github.com/dcotecnologia/kubescope-sdk/compare/v1.12.0...v1.13.0
 [1.12.0]: https://github.com/dcotecnologia/kubescope-sdk/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/dcotecnologia/kubescope-sdk/compare/v1.10.0...v1.11.0
