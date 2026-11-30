@@ -54,7 +54,7 @@ projects are written this way and are good places to read real code:
 | Scale, restart, evict, delete and replace, in the write mode only | `ctx.writes` | `cluster.write` |
 | Read the AWS account of a cluster context (RDS, EC2, EKS, Systems Manager) | `ctx.aws` | `aws.read` |
 | Start a port forward to a database through Systems Manager, in the write mode | `ctx.forwards` | `forward` |
-| Run programs of the computer | `kubescope.sdk.programs`, `kubescope.sdk.flatpak` | `subprocess` |
+| Run programs of the computer | `kubescope.sdk.programs` | `subprocess` |
 | Show messages, run work off the UI thread, show details and logs, add shortcuts, use Qt | `ctx.ui` | `ui.window` |
 | Build every page with the components of the app (tables, buttons, fields, dialogs, panels, a chat) | `ctx.ui.components` | `ui.window` |
 | Add a page with its entry in the side menu | `ctx.add_page` | `ui.page` |

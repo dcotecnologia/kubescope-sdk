@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+### Removed
+
+- `kubescope.sdk.flatpak` (`in_flatpak`, `on_host`, `host_has`): KubeScope is no longer distributed as a Flatpak, so an extension runs its programs directly by @danilogco
+
 ## [1.14.0] - 2026-11-30
 
 ### Changed

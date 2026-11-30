@@ -155,9 +155,8 @@ An extension can offer its own commands with `ctx.register_command(name, command
 ## Programs of the computer: `subprocess`
 
 `kubescope.sdk.programs` finds a program even where the path of the app does not reach it (an app started
-from a menu has a shorter path than a terminal), and `kubescope.sdk.flatpak` runs a command on the host when
-the app is a Flatpak. Both are plain functions, not services: the permission `subprocess` tells the person
-that the extension runs programs. Run them off the UI thread.
+from a menu has a shorter path than a terminal). It is a plain function, not a service: the permission
+`subprocess` tells the person that the extension runs programs. Run them off the UI thread.
 
 ## Helpers
 
@@ -168,7 +167,7 @@ that the extension runs programs. Run them off the UI thread.
 | `kubescope.sdk.paths` | `config_directory()` |
 | `kubescope.sdk.timezone` | `to_zone(moment)` and `zone_now()` in the time zone of the settings |
 | `kubescope.sdk.ansi` | Colors and a small Markdown renderer for a terminal |
-| `kubescope.sdk.programs`, `flatpak` | See above |
+| `kubescope.sdk.programs` | See above |
 
 ## What is not wired yet
 
