@@ -4,9 +4,11 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
-### Removed
+## [1.15.0] - 2026-12-10
 
-- `kubescope.sdk.flatpak` (`in_flatpak`, `on_host`, `host_has`): KubeScope is no longer distributed as a Flatpak, so an extension runs its programs directly by @danilogco
+### Changed
+
+- Remove `kubescope.sdk.flatpak` (`in_flatpak`, `on_host`, `host_has`): KubeScope is no longer distributed as a Flatpak, so an extension runs its programs directly by @danilogco
 
 ## [1.14.0] - 2026-11-30
 
@@ -116,7 +118,8 @@ All notable changes to this project will be documented in this file. The format 
 - The events the app tells the extensions about, and the commands of the window an extension can call
 - The models of the cluster and helpers: `redact`, `paths`, `timezone`, `ansi`, `programs` and `flatpak`
 
-[Unreleased]: https://github.com/dcotecnologia/kubescope-sdk/compare/v1.14.0...HEAD
+[Unreleased]: https://github.com/dcotecnologia/kubescope-sdk/compare/v1.15.0...HEAD
+[1.15.0]: https://github.com/dcotecnologia/kubescope-sdk/compare/v1.14.0...v1.15.0
 [1.14.0]: https://github.com/dcotecnologia/kubescope-sdk/compare/v1.13.0...v1.14.0
 [1.13.0]: https://github.com/dcotecnologia/kubescope-sdk/compare/v1.12.0...v1.13.0
 [1.12.0]: https://github.com/dcotecnologia/kubescope-sdk/compare/v1.11.0...v1.12.0
