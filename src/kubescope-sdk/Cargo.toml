@@ -7,6 +7,9 @@ description = "The API that Kubescope Next and its extensions are written agains
 license = "MIT"
 authors = ["Danilo Carolino"]
 
+[lints]
+workspace = true
+
 [dependencies]
 regex = "1"
 serde_json = { version = "1", features = ["preserve_order"] }
