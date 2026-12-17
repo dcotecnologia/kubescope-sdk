@@ -1,0 +1,13 @@
+[package]
+name = "kubescope-sdk"
+version = "2.0.0"
+edition = "2024"
+description = "The API that Kubescope Next and its extensions are written against"
+license = "MIT"
+authors = ["Danilo Carolino"]
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+
+[dev-dependencies]
