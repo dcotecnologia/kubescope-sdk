@@ -16,6 +16,7 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+use crate::contributions::{Action, Factory, PageSpec, Run};
 use crate::errors::{Access, CommandError};
 use crate::events::Events;
 use crate::models::{ClusterEvent, ClusterResource, PodInfo, SearchHit, Workload};
@@ -268,6 +269,9 @@ pub trait SettingsPanel {
     fn save(&self) -> bool;
 }
 
+/// A named command of an extension, called with its arguments by name.
+pub type Command = std::sync::Arc<dyn Fn(&Value) -> Result<Value, String> + Send + Sync>;
+
 /// The one thing the app hands the extension when it starts.
 pub trait Context {
     /// The id of the extension.
@@ -291,6 +295,38 @@ pub trait Context {
     /// A folder of its own for the extension to keep files in.
     fn data_directory(&self) -> PathBuf;
     fn app(&self) -> &dyn App;
+    /// Offer a command to the app, named `<id of the extension>.<name>`.
+    fn register_command(&self, name: &str, command: Command);
+    /// Add a keyboard shortcut the person can change in the Settings; needs
+    /// `ui.window`. With `application` it works from every window of the app.
+    fn add_shortcut(
+        &self,
+        action: &str,
+        label: &str,
+        default: &str,
+        handler: Action,
+        application: bool,
+    ) -> Access<()>;
+    /// Call `callback` when the extension is unloaded or reloaded, to close what
+    /// it created (a panel, a thread).
+    fn on_unload(&self, callback: Action);
+    /// Add a panel in the corner of the window; needs `ui.dock`.
+    fn add_dock(&self, key: &str, factory: Factory, shortcut: &str) -> Access<()>;
+    /// Add a page to the side menu; needs `ui.page`.
+    fn add_page(&self, page: PageSpec) -> Access<()>;
+    /// Give the side menu the pages `pages`, for entries that are known only while
+    /// the app runs. It replaces the pages an earlier `set_pages` with the same
+    /// `key` gave. Needs `ui.page`.
+    fn set_pages(&self, key: &str, pages: Vec<PageSpec>) -> Access<()>;
+    /// Add a kind of tab; needs `ui.tab`.
+    fn add_tab_kind(&self, key: &str, factory: Factory) -> Access<()>;
+    /// Add a section to the Settings; needs `ui.settings`.
+    fn add_settings_section(&self, title: &str, factory: Factory) -> Access<()>;
+    /// Offer a color theme, chosen in Settings, Theme, like the ones of the app;
+    /// `document` is what a theme file holds. Needs `ui.theme`.
+    fn add_theme(&self, theme_id: &str, document: &Value) -> Access<()>;
+    /// Add a subcommand of the app; needs `cli`.
+    fn add_cli_command(&self, name: &str, run: Run) -> Access<()>;
 }
 
 #[cfg(test)]
