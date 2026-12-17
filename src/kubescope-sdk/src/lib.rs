@@ -7,6 +7,7 @@
 pub mod contributions;
 pub mod errors;
 pub mod events;
+pub mod quantity;
 
 /// The version of the extension API; unstable until it is 1.
 pub const API_VERSION: &str = "0";
