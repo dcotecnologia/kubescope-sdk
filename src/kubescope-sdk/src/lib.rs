@@ -7,6 +7,7 @@
 pub mod contributions;
 pub mod errors;
 pub mod events;
+pub mod models;
 pub mod quantity;
 
 /// The version of the extension API; unstable until it is 1.
