@@ -10,6 +10,7 @@ pub mod errors;
 pub mod events;
 pub mod models;
 pub mod paths;
+pub mod programs;
 pub mod quantity;
 pub mod redact;
 pub mod testing;
