@@ -8,6 +8,7 @@ license = "MIT"
 authors = ["Danilo Carolino"]
 
 [dependencies]
+regex = "1"
 serde_json = { version = "1", features = ["preserve_order"] }
 thiserror = "2"
 
