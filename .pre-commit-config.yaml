@@ -35,7 +35,7 @@ repos:
       - id: sort-simple-yaml
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.8
     hooks:
       - id: ruff
         args:
@@ -80,7 +80,7 @@ repos:
         args: ["--config", ".markdownlint.json", "--fix"]
 
   - repo: https://github.com/dcotecnologia/keepmeachangelog-lint
-    rev: v0.4.0
+    rev: v1.0.0
     hooks:
       - id: keepmeachangelog-lint
         args: [--fix, --validation-depth, "10", --version-from, pyproject.toml]

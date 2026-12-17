@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+## [1.15.1] - 2026-12-17
+
+### Security
+
+- Raise the minimum of `pyside6` to 6.12.1, `pyyaml` to 6.0.5, `pytest-xdist` to 3.9.0 and `ruff` to 0.17.8, and bump the pre-commit hooks by @danilogco
+
 ## [1.15.0] - 2026-12-10
 
 ### Changed
@@ -118,7 +124,8 @@ All notable changes to this project will be documented in this file. The format 
 - The events the app tells the extensions about, and the commands of the window an extension can call
 - The models of the cluster and helpers: `redact`, `paths`, `timezone`, `ansi`, `programs` and `flatpak`
 
-[Unreleased]: https://github.com/dcotecnologia/kubescope-sdk/compare/v1.15.0...HEAD
+[Unreleased]: https://github.com/dcotecnologia/kubescope-sdk/compare/v1.15.1...HEAD
+[1.15.1]: https://github.com/dcotecnologia/kubescope-sdk/compare/v1.15.0...v1.15.1
 [1.15.0]: https://github.com/dcotecnologia/kubescope-sdk/compare/v1.14.0...v1.15.0
 [1.14.0]: https://github.com/dcotecnologia/kubescope-sdk/compare/v1.13.0...v1.14.0
 [1.13.0]: https://github.com/dcotecnologia/kubescope-sdk/compare/v1.12.0...v1.13.0
