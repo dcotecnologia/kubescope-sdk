@@ -2,6 +2,7 @@
 name = "kubescope-sdk"
 version = "2.0.0"
 edition = "2024"
+build = "build.rs"
 description = "The API that Kubescope Next and its extensions are written against"
 license = "MIT"
 authors = ["Danilo Carolino"]

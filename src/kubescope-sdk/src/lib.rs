@@ -29,3 +29,39 @@ pub const PERMISSIONS: [&str; 12] = [
     "ui.window",
     "cli",
 ];
+
+/// What an extension library and the app must share to understand each other: the
+/// version of this SDK and the compiler that built it. The extension exports it as
+/// `KUBESCOPE_ABI` and the app refuses a library whose text differs.
+pub const ABI: &str = concat!(
+    "kubescope-sdk ",
+    env!("CARGO_PKG_VERSION"),
+    "; ",
+    env!("KUBESCOPE_RUSTC")
+);
+
+/// What an extension exports to be activated: it gets the [`context::Context`] and
+/// says why it could not start with an error.
+pub type Activate = fn(&dyn context::Context) -> Result<(), String>;
+
+/// Export the function an extension starts with, under the name its manifest gives
+/// as `entry` (`library:name`), together with the ABI the app checks.
+///
+/// ```ignore
+/// fn start(context: &dyn kubescope_sdk::context::Context) -> Result<(), String> {
+///     Ok(())
+/// }
+/// kubescope_sdk::export_extension!(activate, start);
+/// ```
+#[macro_export]
+macro_rules! export_extension {
+    ($name:ident, $start:path) => {
+        #[unsafe(no_mangle)]
+        pub static KUBESCOPE_ABI: &str = $crate::ABI;
+
+        #[unsafe(no_mangle)]
+        pub fn $name(context: &dyn $crate::context::Context) -> Result<(), String> {
+            $start(context)
+        }
+    };
+}
