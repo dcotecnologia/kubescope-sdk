@@ -4,6 +4,90 @@
 /// The most squares a workload shows, one for each replica.
 pub const MAX_REPLICA_SQUARES: i64 = 5;
 
+/// The most a Deployment may be scaled to.
+pub const MAX_REPLICAS: i64 = 10_000;
+
+/// The kinds of resource that the app reads, and that can be changed, by name.
+pub const RESOURCE_KINDS: [&str; 26] = [
+    "ConfigMap",
+    "CronJob",
+    "DaemonSet",
+    "Deployment",
+    "EndpointSlice",
+    "Endpoints",
+    "Event",
+    "HorizontalPodAutoscaler",
+    "Ingress",
+    "IngressClass",
+    "Job",
+    "Lease",
+    "LimitRange",
+    "MutatingWebhookConfiguration",
+    "NetworkPolicy",
+    "Pod",
+    "PodDisruptionBudget",
+    "PriorityClass",
+    "ReplicaSet",
+    "ReplicationController",
+    "ResourceQuota",
+    "RuntimeClass",
+    "Secret",
+    "Service",
+    "StatefulSet",
+    "ValidatingWebhookConfiguration",
+];
+
+/// The list views that show workloads, and the Kubernetes kind each one lists.
+pub const WORKLOAD_VIEWS: [(&str, &str); 7] = [
+    ("deployments", "Deployment"),
+    ("statefulsets", "StatefulSet"),
+    ("daemonsets", "DaemonSet"),
+    ("replicasets", "ReplicaSet"),
+    ("replicationcontrollers", "ReplicationController"),
+    ("jobs", "Job"),
+    ("cronjobs", "CronJob"),
+];
+/// The list view of the events of the cluster, and the kind it lists.
+pub const EVENT_VIEWS: [(&str, &str); 1] = [("events", "Event")];
+/// The list views that show network resources, and the kind each one lists.
+pub const NETWORK_VIEWS: [(&str, &str); 6] = [
+    ("services", "Service"),
+    ("endpointslices", "EndpointSlice"),
+    ("endpoints", "Endpoints"),
+    ("ingresses", "Ingress"),
+    ("ingressclasses", "IngressClass"),
+    ("networkpolicies", "NetworkPolicy"),
+];
+/// The list views that show configuration resources, and the kind each one lists.
+pub const CONFIG_VIEWS: [(&str, &str); 13] = [
+    ("configmaps", "ConfigMap"),
+    ("secrets", "Secret"),
+    ("resourcequotas", "ResourceQuota"),
+    ("limitranges", "LimitRange"),
+    ("horizontalpodautoscalers", "HorizontalPodAutoscaler"),
+    ("poddisruptionbudgets", "PodDisruptionBudget"),
+    ("priorityclasses", "PriorityClass"),
+    ("runtimeclasses", "RuntimeClass"),
+    ("leases", "Lease"),
+    ("mutatingwebhooks", "MutatingWebhookConfiguration"),
+    ("validatingwebhooks", "ValidatingWebhookConfiguration"),
+    ("nodegroups", "NodeGroup"),
+    ("addons", "Addon"),
+];
+/// The views that list Amazon EKS objects: not namespaced, so the namespace and
+/// the filters do not apply.
+pub const EKS_VIEWS: [&str; 1] = ["nodegroups"];
+
+/// Every view that lists plain resources in the shared table.
+pub fn resource_views() -> Vec<(&'static str, &'static str)> {
+    EVENT_VIEWS
+        .iter()
+        .chain(NETWORK_VIEWS.iter())
+        .chain(CONFIG_VIEWS.iter())
+        .copied()
+        .collect()
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct PodInfo {
     pub namespace: String,
@@ -133,4 +217,23 @@ pub struct SearchHit {
     /// Empty for the kinds that belong to the whole cluster.
     pub namespace: String,
     pub name: String,
+}
+
+#[cfg(test)]
+mod catalog_tests {
+    use super::*;
+
+    #[test]
+    fn every_view_lists_a_kind_and_the_resource_views_are_the_three_groups() {
+        assert_eq!(resource_views().len(), 1 + 6 + 13);
+        for (_, kind) in WORKLOAD_VIEWS {
+            assert!(RESOURCE_KINDS.contains(&kind));
+        }
+        assert!(
+            EKS_VIEWS
+                .iter()
+                .all(|view| CONFIG_VIEWS.iter().any(|(v, _)| v == view))
+        );
+        assert!(RESOURCE_KINDS.windows(2).all(|pair| pair[0] < pair[1]));
+    }
 }
