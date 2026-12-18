@@ -21,7 +21,7 @@ use crate::errors::{Access, CommandError};
 use crate::events::Events;
 use crate::models::{ClusterEvent, ClusterResource, PodInfo, SearchHit, Workload};
 
-/// The usage of the workloads, by (kind, namespace, name): the replicas, and the
+/// The usage of the workloads, by (namespace, kind, name). the replicas, and the
 /// CPU and memory in use when there are metrics.
 pub type Usage = HashMap<(String, String, String), (i64, Option<f64>, Option<f64>)>;
 
@@ -78,7 +78,7 @@ pub trait ClusterAccess {
         namespace: &str,
         pod_name: &str,
     ) -> Access<Option<HashMap<String, (f64, f64)>>>;
-    /// The usage of the workloads, by (kind, namespace, name).
+    /// The usage of the workloads, by (namespace, kind, name).
     fn get_usage(&self, context: &str, namespace: Option<&str>) -> Access<Usage>;
     /// The namespaces and the resources of a kind, as the lists show them.
     fn get_resources(
