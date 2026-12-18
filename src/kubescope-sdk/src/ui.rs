@@ -45,3 +45,36 @@ pub struct ChatPanel {
     pub title: String,
     pub ask: Ask,
 }
+
+/// One notification of the bell, as plain data the app draws.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NotificationItem {
+    /// What the app gives back to `read` when the person reads it.
+    pub key: String,
+    pub title: String,
+    pub message: String,
+    /// The context and object it is about, as one line.
+    pub about: String,
+    /// "error", "warning" or "info"; the app colors the item by it.
+    pub level: String,
+    pub count: u64,
+    /// When it happened, as the person reads it.
+    pub when: String,
+    pub unread: bool,
+}
+
+/// The bell of the top bar and its panel: the extension keeps the notifications, the app
+/// draws them. Every function is called off the UI thread.
+#[derive(Clone)]
+pub struct NotificationsPanel {
+    pub title: String,
+    pub items: Arc<dyn Fn() -> Vec<NotificationItem> + Send + Sync>,
+    /// The notifications not read yet, for the badge of the bell.
+    pub unread: Arc<dyn Fn() -> usize + Send + Sync>,
+    /// The person looked at everything.
+    pub read_all: Arc<dyn Fn() + Send + Sync>,
+    /// The person read one.
+    pub read: Arc<dyn Fn(&str) + Send + Sync>,
+    /// Forget every notification.
+    pub clear: Arc<dyn Fn() + Send + Sync>,
+}

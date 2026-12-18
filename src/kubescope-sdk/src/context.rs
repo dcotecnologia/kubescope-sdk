@@ -319,6 +319,13 @@ pub trait Context: Send + Sync {
             "This app does not draw chat panels".to_string(),
         )))
     }
+    /// Add the bell of the top bar with its panel of notifications; needs `ui.window`. An
+    /// app that does not draw one answers with an error.
+    fn add_notifications(&self, _panel: crate::ui::NotificationsPanel) -> Access<()> {
+        Err(AccessError::Cluster(ClusterError(
+            "This app does not draw a bell".to_string(),
+        )))
+    }
     /// Add a page to the side menu; needs `ui.page`.
     fn add_page(&self, page: PageSpec) -> Access<()>;
     /// Give the side menu the pages `pages`, for entries that are known only while
