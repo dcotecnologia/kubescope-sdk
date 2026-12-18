@@ -219,6 +219,29 @@ pub struct SearchHit {
     pub name: String,
 }
 
+/// CPU cores as the lists show them: millicores under one core, cores above.
+pub fn format_cpu(cores: Option<f64>) -> String {
+    match cores {
+        None => "—".to_string(),
+        Some(cores) if cores < 1.0 => format!("{:.0}m", cores * 1000.0),
+        Some(cores) => format!("{cores:.2}"),
+    }
+}
+
+/// Memory as the lists show it.
+pub fn format_memory(size: Option<f64>) -> String {
+    size.map_or_else(|| "—".to_string(), format_bytes)
+}
+
+/// A size in bytes, in GiB from one up and in MiB below.
+pub fn format_bytes(size: f64) -> String {
+    let gibibytes = size / 2f64.powi(30);
+    if gibibytes >= 1.0 {
+        return format!("{gibibytes:.1} GiB");
+    }
+    format!("{:.0} MiB", size / 2f64.powi(20))
+}
+
 #[cfg(test)]
 mod catalog_tests {
     use super::*;
@@ -235,5 +258,16 @@ mod catalog_tests {
                 .all(|view| CONFIG_VIEWS.iter().any(|(v, _)| v == view))
         );
         assert!(RESOURCE_KINDS.windows(2).all(|pair| pair[0] < pair[1]));
+    }
+
+    #[test]
+    fn cpu_and_memory_are_worded_as_the_lists_word_them() {
+        assert_eq!(format_cpu(None), "—");
+        assert_eq!(format_cpu(Some(0.25)), "250m");
+        assert_eq!(format_cpu(Some(0.0005)), "0m");
+        assert_eq!(format_cpu(Some(2.0)), "2.00");
+        assert_eq!(format_memory(None), "—");
+        assert_eq!(format_memory(Some(268_435_456.0)), "256 MiB");
+        assert_eq!(format_memory(Some(1_610_612_736.0)), "1.5 GiB");
     }
 }
