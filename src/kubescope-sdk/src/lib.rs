@@ -4,6 +4,7 @@
 //! It depends on nothing of the app, so it can be published on its own. The API is
 //! unstable while [`API_VERSION`] is below 1.
 
+pub mod ansi;
 pub mod context;
 pub mod contributions;
 pub mod errors;
