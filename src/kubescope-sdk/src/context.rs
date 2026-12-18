@@ -17,7 +17,7 @@ use std::path::PathBuf;
 use serde_json::Value;
 
 use crate::contributions::{Action, Factory, PageSpec, Run};
-use crate::errors::{Access, CommandError};
+use crate::errors::{Access, AccessError, ClusterError, CommandError};
 use crate::events::Events;
 use crate::models::{ClusterEvent, ClusterResource, PodInfo, SearchHit, Workload};
 
@@ -312,6 +312,13 @@ pub trait Context: Send + Sync {
     fn on_unload(&self, callback: Action);
     /// Add a panel in the corner of the window; needs `ui.dock`.
     fn add_dock(&self, key: &str, factory: Factory, shortcut: &str) -> Access<()>;
+    /// Add a chat panel in the corner of the window, as plain data the app draws; needs
+    /// `ui.dock`. An app that does not draw one answers with an error.
+    fn add_chat_panel(&self, _panel: crate::ui::ChatPanel) -> Access<()> {
+        Err(AccessError::Cluster(ClusterError(
+            "This app does not draw chat panels".to_string(),
+        )))
+    }
     /// Add a page to the side menu; needs `ui.page`.
     fn add_page(&self, page: PageSpec) -> Access<()>;
     /// Give the side menu the pages `pages`, for entries that are known only while
