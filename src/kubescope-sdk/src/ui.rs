@@ -12,16 +12,26 @@ pub struct TableRow {
 }
 
 /// Reads the rows of a table page. The app calls it off the UI thread.
-pub type LoadRows = Arc<dyn Fn() -> Result<Vec<TableRow>, String> + Send + Sync>;
+/// It is given the region the person chose (empty when the page has no regions).
+pub type LoadRows = Arc<dyn Fn(&str) -> Result<Vec<TableRow>, String> + Send + Sync>;
 
 /// Reads the text a row opens into, given its key. The app calls it off the UI thread.
-pub type LoadDetails = Arc<dyn Fn(&str) -> Result<String, String> + Send + Sync>;
+/// It is given the key of the row and the region chosen.
+pub type LoadDetails = Arc<dyn Fn(&str, &str) -> Result<String, String> + Send + Sync>;
+
+/// Tells the region to start with, for the context in use.
+pub type FirstRegion = Arc<dyn Fn() -> String + Send + Sync>;
 
 /// A page that is a table: the app shows the columns, reads the rows when the page opens
 /// (and again when the person refreshes it), and opens the details of a row.
 #[derive(Clone)]
 pub struct TablePage {
     pub columns: Vec<String>,
+    /// The regions the person can choose from; none when the page does not use regions.
+    pub regions: Vec<String>,
+    pub first_region: Option<FirstRegion>,
+    /// The widths of the columns, in pixels, for the first ones; the last one stretches.
+    pub widths: Vec<u32>,
     pub load: LoadRows,
     pub details: Option<LoadDetails>,
 }
