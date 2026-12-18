@@ -36,6 +36,9 @@ pub struct PageContribution {
     pub group: String,
     pub title: String,
     pub factory: Factory,
+    /// The page as plain data the app draws, when it is a table. It is typed, not boxed as
+    /// `Any`: the type of a library is not the type of the app for `downcast`.
+    pub table: Option<Arc<dyn Fn() -> crate::ui::TablePage + Send + Sync>>,
     pub subtitle: String,
     pub visible: Option<Arc<dyn Fn() -> bool + Send + Sync>>,
     /// The refresh button of the header.
