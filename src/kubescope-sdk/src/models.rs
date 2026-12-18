@@ -271,3 +271,47 @@ mod catalog_tests {
         assert_eq!(format_memory(Some(1_610_612_736.0)), "1.5 GiB");
     }
 }
+
+/// A database instance of Amazon RDS.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RdsInstance {
+    /// The account number of the context, or its profile.
+    pub account: String,
+    pub region: String,
+    pub identifier: String,
+    pub engine: String,
+    pub version: String,
+    /// The instance class, such as `db.t3.micro`.
+    pub size: String,
+    pub status: String,
+    /// GiB.
+    pub storage: i64,
+    pub multi_az: bool,
+    pub endpoint: String,
+    /// The one the endpoint listens on.
+    pub port: i64,
+    /// The AWS CLI profile of the context, if it has one.
+    pub profile: String,
+    /// The VPC of its subnet group.
+    pub vpc: String,
+}
+
+/// An EC2 instance that Systems Manager can open a session on.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SsmTarget {
+    pub instance_id: String,
+    pub name: String,
+    pub vpc: String,
+    /// In the VPC of the database it is meant to reach.
+    pub same_vpc: bool,
+}
+
+/// A log file of an RDS instance, such as `error/postgresql.log.2026-11-12-03`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RdsLogFile {
+    pub name: String,
+    /// Bytes.
+    pub size: i64,
+    /// When it was last written, in milliseconds since 1970.
+    pub written: i64,
+}
