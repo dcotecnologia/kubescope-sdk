@@ -54,6 +54,8 @@ pub struct PageSpec {
     pub group: String,
     pub title: String,
     pub factory: Factory,
+    /// The page as plain data, when it is a table (see `PageContribution`).
+    pub table: Option<Arc<dyn Fn() -> crate::ui::TablePage + Send + Sync>>,
     pub subtitle: String,
     pub visible: Option<Arc<dyn Fn() -> bool + Send + Sync>>,
     pub refresh: Option<Action>,
