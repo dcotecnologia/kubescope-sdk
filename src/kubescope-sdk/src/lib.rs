@@ -15,6 +15,7 @@ pub mod programs;
 pub mod quantity;
 pub mod redact;
 pub mod testing;
+pub mod ui;
 
 /// The version of the extension API; unstable until it is 1.
 pub const API_VERSION: &str = "0";
