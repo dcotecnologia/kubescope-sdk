@@ -47,13 +47,18 @@ pub const ABI: &str = concat!(
 
 /// What an extension exports to be activated: it gets the [`context::Context`] and
 /// says why it could not start with an error.
-pub type Activate = fn(&dyn context::Context) -> Result<(), String>;
+///
+/// The context is shared (`Arc`), so that what the extension registers (a command, a
+/// shortcut, a panel) can keep it and ask the app for what it needs when it runs. The
+/// app takes back everything the extension registered before it lets its code go,
+/// and with it the context the extension kept.
+pub type Activate = fn(std::sync::Arc<dyn context::Context>) -> Result<(), String>;
 
 /// Export the function an extension starts with, under the name its manifest gives
 /// as `entry` (`library:name`), together with the ABI the app checks.
 ///
 /// ```ignore
-/// fn start(context: &dyn kubescope_sdk::context::Context) -> Result<(), String> {
+/// fn start(context: std::sync::Arc<dyn kubescope_sdk::context::Context>) -> Result<(), String> {
 ///     Ok(())
 /// }
 /// kubescope_sdk::export_extension!(activate, start);
@@ -65,7 +70,9 @@ macro_rules! export_extension {
         pub static KUBESCOPE_ABI: &str = $crate::ABI;
 
         #[unsafe(no_mangle)]
-        pub fn $name(context: &dyn $crate::context::Context) -> Result<(), String> {
+        pub fn $name(
+            context: ::std::sync::Arc<dyn $crate::context::Context>,
+        ) -> Result<(), String> {
             $start(context)
         }
     };

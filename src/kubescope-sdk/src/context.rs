@@ -273,7 +273,7 @@ pub trait SettingsPanel {
 pub type Command = std::sync::Arc<dyn Fn(&Value) -> Result<Value, String> + Send + Sync>;
 
 /// The one thing the app hands the extension when it starts.
-pub trait Context {
+pub trait Context: Send + Sync {
     /// The id of the extension.
     fn id(&self) -> &str;
     /// What the extension asked for.
@@ -332,6 +332,20 @@ pub trait Context {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// An extension keeps the context in what it registers, which the app runs from
+    /// any thread.
+    #[test]
+    fn the_context_can_be_shared_between_threads() {
+        fn shared<T: Send + Sync + ?Sized>() {}
+        shared::<dyn Context>();
+        let context: std::sync::Arc<dyn Context> =
+            std::sync::Arc::new(crate::testing::ProbeContext::new("a", &[]));
+        let moved = context.clone();
+        std::thread::spawn(move || assert_eq!(moved.id(), "a"))
+            .join()
+            .unwrap();
+    }
 
     /// An extension gets these behind `&dyn`, so each must stay object safe.
     #[test]
