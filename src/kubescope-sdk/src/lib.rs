@@ -42,7 +42,7 @@ pub const PERMISSIONS: [&str; 12] = [
 pub const ABI: &str = concat!(
     "kubescope-sdk ",
     env!("CARGO_PKG_VERSION"),
-    "; layout 3", // raise it whenever the traits or the structs an extension shares change
+    "; layout 4", // raise it whenever the traits or the structs an extension shares change
     "; ",
     env!("KUBESCOPE_RUSTC")
 );

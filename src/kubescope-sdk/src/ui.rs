@@ -22,6 +22,18 @@ pub type LoadDetails = Arc<dyn Fn(&str, &str) -> Result<String, String> + Send +
 /// Tells the region to start with, for the context in use.
 pub type FirstRegion = Arc<dyn Fn() -> String + Send + Sync>;
 
+/// Does what a right click on a row offers: the action, the key of the row and the region
+/// chosen. It gives the title and the text the app opens in the viewer. The app calls it off
+/// the UI thread.
+pub type ActOnRow = Arc<dyn Fn(&str, &str, &str) -> Result<(String, String), String> + Send + Sync>;
+
+/// An entry of the menu of a row.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RowAction {
+    pub id: String,
+    pub label: String,
+}
+
 /// A page that is a table: the app shows the columns, reads the rows when the page opens
 /// (and again when the person refreshes it), and opens the details of a row.
 #[derive(Clone)]
@@ -34,6 +46,9 @@ pub struct TablePage {
     pub widths: Vec<u32>,
     pub load: LoadRows,
     pub details: Option<LoadDetails>,
+    /// The entries of the right-click menu of a row, besides Details.
+    pub actions: Vec<RowAction>,
+    pub act: Option<ActOnRow>,
 }
 
 /// Answers a message of the person; the app calls it off the UI thread.
